@@ -20,7 +20,7 @@ echo "Starting product-ui..."
 
 docker run -d --rm --name product-ui \
   -p 9080:8080 \
-  -e PRODUCT_API_URL=http://product-api:8080 \
+  -e SPRING_HTTP_SERVICECLIENT_PRODUCT_API_BASE_URL=http://product-api:8080 \
   --network springboot-elasticsearch-thymeleaf_default \
   ivanfranchin/product-ui:1.0.0
 

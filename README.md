@@ -159,9 +159,9 @@ Below are the steps to start and run the applications using `Maven`. We will nee
 
   - **product-ui**
 
-   | Environment Variable | Description                                                                       |
-   |----------------------|-----------------------------------------------------------------------------------|
-   | `PRODUCT_API_URL`    | Specify URL of the `product-api` service to use (default `http://localhost:8080`) |
+   | Environment Variable                                | Description                                                                       |
+   |-----------------------------------------------------|-----------------------------------------------------------------------------------|
+   | `SPRING_HTTP_SERVICECLIENT_PRODUCT_API_BASE_URL`    | Specify URL of the `product-api` service to use (default `http://localhost:8080`) |
 
 - ### Run Docker containers 
 
@@ -209,6 +209,11 @@ In a terminal, make sure you are inside the `springboot-elasticsearch-thymeleaf`
 - **product-ui**
   ```bash
   ./mvnw clean test --projects product-ui
+  ```
+
+- Alternatively, to run all tests at once:
+  ```bash
+  ./mvnw clean test
   ```
 
 ## Cleanup
