@@ -36,7 +36,7 @@ public class ProductReviewController {
       @PathVariable String id, @Valid @RequestBody AddReviewRequest addReviewRequest) {
     Product product = productService.validateAndGetProductById(id);
 
-    Review review = Review.from(addReviewRequest);
+    Review review = addReviewRequest.toDomain();
     product.getReviews().add(review);
     productService.updateProduct(product);
 

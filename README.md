@@ -170,7 +170,7 @@ Below are the steps to start and run the applications using `Maven`. We will nee
   ./start-apps.sh
   ```
 
-## Application's URL
+## Application URLs
 
 | Application | URL                                   |
 |-------------|---------------------------------------|

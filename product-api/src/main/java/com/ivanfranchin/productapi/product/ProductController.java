@@ -11,7 +11,6 @@ import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -59,11 +58,11 @@ public class ProductController {
   }
 
   @Operation(summary = "Delete Product")
+  @ResponseStatus(HttpStatus.NO_CONTENT)
   @DeleteMapping("/{id}")
-  public ResponseEntity<Void> deleteProduct(@PathVariable String id) {
+  public void deleteProduct(@PathVariable String id) {
     Product product = productService.validateAndGetProductById(id);
     productService.deleteProduct(product);
-    return ResponseEntity.noContent().build();
   }
 
   @Operation(

@@ -28,7 +28,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.json.JsonMapper;
 
 @WebMvcTest(ProductController.class)
-class ProductControllerTest {
+class ProductControllerTests {
 
   @Autowired private MockMvc mockMvc;
 
