@@ -12,6 +12,7 @@ import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+@Slf4j
 @RequiredArgsConstructor
 @Controller
 public class ProductController {
@@ -57,6 +59,7 @@ public class ProductController {
     searchDto.setText(text);
     model.addAttribute("searchDto", searchDto);
 
+    log.info("Getting products, page={}, size={}, sort={}, text={}", page, size, sort, text);
     MyPage<Product> result =
         text == null || text.trim().isEmpty()
             ? productApiClient.listProductsByPage(page, size, sort)
@@ -68,6 +71,7 @@ public class ProductController {
 
   @GetMapping("/products/{id}/edit")
   public String editProductForm(@PathVariable String id, Model model) {
+    log.info("Getting product '{}' to edit", id);
     Product product = productApiClient.getProduct(id);
     ProductDto productDto =
         new ProductDto(
@@ -80,6 +84,7 @@ public class ProductController {
 
   @GetMapping("/products/{id}/view")
   public String viewProductForm(@PathVariable String id, Model model) {
+    log.info("Viewing product '{}'", id);
     Review review = new Review();
     review.setStars((short) 3);
     model.addAttribute("review", review);
@@ -101,6 +106,7 @@ public class ProductController {
     if (result.hasErrors()) {
       return "productCreate";
     }
+    log.info("Creating product '{}'", productDto.getName());
     productApiClient.createProduct(productDto);
     redirectAttributes.addFlashAttribute("toast", "Product created successfully!");
     return "redirect:/";
@@ -117,6 +123,7 @@ public class ProductController {
       model.addAttribute("product", productApiClient.getProduct(id));
       return "productEdit";
     }
+    log.info("Updating product '{}'", id);
     productApiClient.updateProduct(id, productDto);
     redirectAttributes.addFlashAttribute("toast", "Product updated successfully!");
     return "redirect:/";
@@ -124,6 +131,7 @@ public class ProductController {
 
   @PostMapping("/products/{id}/delete")
   public String deleteProduct(@PathVariable String id, RedirectAttributes redirectAttributes) {
+    log.info("Deleting product '{}'", id);
     productApiClient.deleteProduct(id);
     redirectAttributes.addFlashAttribute("toast", "Product deleted successfully!");
     return "redirect:/";

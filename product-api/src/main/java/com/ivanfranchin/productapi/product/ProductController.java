@@ -7,6 +7,7 @@ import com.ivanfranchin.productapi.product.model.Product;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+@Slf4j
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/products")
@@ -31,12 +33,18 @@ public class ProductController {
   @Operation(summary = "Get Products")
   @GetMapping
   public Page<Product> getProducts(@ParameterObject Pageable pageable) {
+    log.info(
+        "Getting products, page={}, size={}, sort={}",
+        pageable.getPageNumber(),
+        pageable.getPageSize(),
+        pageable.getSort());
     return productService.listProductsByPage(pageable);
   }
 
   @Operation(summary = "Get Product")
   @GetMapping("/{id}")
   public Product getProduct(@PathVariable String id) {
+    log.info("Getting product '{}'", id);
     return productService.validateAndGetProductById(id);
   }
 
@@ -44,6 +52,7 @@ public class ProductController {
   @ResponseStatus(HttpStatus.CREATED)
   @PostMapping
   public Product createProduct(@Valid @RequestBody CreateProductRequest createProductRequest) {
+    log.info("Creating product '{}'", createProductRequest.name());
     Product product = createProductRequest.toDomain();
     return productService.createProduct(product);
   }
@@ -52,6 +61,7 @@ public class ProductController {
   @PutMapping("/{id}")
   public Product updateProduct(
       @PathVariable String id, @Valid @RequestBody UpdateProductRequest updateProductRequest) {
+    log.info("Updating product '{}'", id);
     Product product = productService.validateAndGetProductById(id);
     updateProductRequest.update(product);
     return productService.updateProduct(product);
@@ -61,6 +71,7 @@ public class ProductController {
   @ResponseStatus(HttpStatus.NO_CONTENT)
   @DeleteMapping("/{id}")
   public void deleteProduct(@PathVariable String id) {
+    log.info("Deleting product '{}'", id);
     Product product = productService.validateAndGetProductById(id);
     productService.deleteProduct(product);
   }
@@ -72,6 +83,7 @@ public class ProductController {
   @PutMapping("/search")
   public Page<Product> searchProducts(
       @Valid @RequestBody SearchRequest searchRequest, @ParameterObject Pageable pageable) {
+    log.info("Searching products with text '{}'", searchRequest.text());
     return productService.search(searchRequest.text(), pageable);
   }
 }
