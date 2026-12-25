@@ -1,9 +1,11 @@
 package com.ivanfranchin.productapi.product.review;
 
 import com.ivanfranchin.productapi.util.DateTimeUtil;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 public class Review {
 
   public Review() {

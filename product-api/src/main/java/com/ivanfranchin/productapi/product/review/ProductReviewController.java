@@ -2,6 +2,7 @@ package com.ivanfranchin.productapi.product.review;
 
 import com.ivanfranchin.productapi.product.ProductService;
 import com.ivanfranchin.productapi.product.model.Product;
+import com.ivanfranchin.productapi.product.review.dto.ReviewResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -26,16 +27,16 @@ public class ProductReviewController {
 
   @Operation(summary = "Get reviews about product")
   @GetMapping
-  public List<Review> getProductReviews(@PathVariable String id) {
+  public List<ReviewResponse> getProductReviews(@PathVariable String id) {
     log.info("Getting reviews for product '{}'", id);
     Product product = productService.validateAndGetProductById(id);
-    return product.getReviews();
+    return product.getReviews().stream().map(ReviewResponse::from).toList();
   }
 
   @Operation(summary = "Add review about product")
   @ResponseStatus(HttpStatus.CREATED)
   @PostMapping
-  public Review addProductReview(
+  public ReviewResponse addProductReview(
       @PathVariable String id, @Valid @RequestBody AddReviewRequest addReviewRequest) {
     log.info("Adding review to product '{}'", id);
     Product product = productService.validateAndGetProductById(id);
@@ -45,6 +46,6 @@ public class ProductReviewController {
     productService.updateProduct(product);
 
     log.info("Review with {} stars added to product '{}'", review.getStars(), id);
-    return review;
+    return ReviewResponse.from(review);
   }
 }

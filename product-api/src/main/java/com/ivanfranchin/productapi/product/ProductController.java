@@ -1,6 +1,7 @@
 package com.ivanfranchin.productapi.product;
 
 import com.ivanfranchin.productapi.product.dto.CreateProductRequest;
+import com.ivanfranchin.productapi.product.dto.ProductResponse;
 import com.ivanfranchin.productapi.product.dto.SearchRequest;
 import com.ivanfranchin.productapi.product.dto.UpdateProductRequest;
 import com.ivanfranchin.productapi.product.model.Product;
@@ -32,39 +33,40 @@ public class ProductController {
 
   @Operation(summary = "Get Products")
   @GetMapping
-  public Page<Product> getProducts(@ParameterObject Pageable pageable) {
+  public Page<ProductResponse> getProducts(@ParameterObject Pageable pageable) {
     log.info(
         "Getting products, page={}, size={}, sort={}",
         pageable.getPageNumber(),
         pageable.getPageSize(),
         pageable.getSort());
-    return productService.listProductsByPage(pageable);
+    return productService.listProductsByPage(pageable).map(ProductResponse::from);
   }
 
   @Operation(summary = "Get Product")
   @GetMapping("/{id}")
-  public Product getProduct(@PathVariable String id) {
+  public ProductResponse getProduct(@PathVariable String id) {
     log.info("Getting product '{}'", id);
-    return productService.validateAndGetProductById(id);
+    return ProductResponse.from(productService.validateAndGetProductById(id));
   }
 
   @Operation(summary = "Create Product")
   @ResponseStatus(HttpStatus.CREATED)
   @PostMapping
-  public Product createProduct(@Valid @RequestBody CreateProductRequest createProductRequest) {
+  public ProductResponse createProduct(
+      @Valid @RequestBody CreateProductRequest createProductRequest) {
     log.info("Creating product '{}'", createProductRequest.name());
     Product product = createProductRequest.toDomain();
-    return productService.createProduct(product);
+    return ProductResponse.from(productService.createProduct(product));
   }
 
   @Operation(summary = "Update Product")
   @PutMapping("/{id}")
-  public Product updateProduct(
+  public ProductResponse updateProduct(
       @PathVariable String id, @Valid @RequestBody UpdateProductRequest updateProductRequest) {
     log.info("Updating product '{}'", id);
     Product product = productService.validateAndGetProductById(id);
     updateProductRequest.update(product);
-    return productService.updateProduct(product);
+    return ProductResponse.from(productService.updateProduct(product));
   }
 
   @Operation(summary = "Delete Product")
@@ -81,9 +83,9 @@ public class ProductController {
       description =
           "This endpoint queries for a 'text' informed in the following fields: 'reference', 'name' and 'description'")
   @PutMapping("/search")
-  public Page<Product> searchProducts(
+  public Page<ProductResponse> searchProducts(
       @Valid @RequestBody SearchRequest searchRequest, @ParameterObject Pageable pageable) {
     log.info("Searching products with text '{}'", searchRequest.text());
-    return productService.search(searchRequest.text(), pageable);
+    return productService.search(searchRequest.text(), pageable).map(ProductResponse::from);
   }
 }

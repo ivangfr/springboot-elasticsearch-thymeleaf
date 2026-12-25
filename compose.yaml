@@ -3,6 +3,7 @@ services:
   elasticsearch:
     image: 'docker.elastic.co/elasticsearch/elasticsearch:9.5.7'
     container_name: 'elasticsearch'
+    restart: 'unless-stopped'
     ports:
     - '9200:9200'
     - '9300:9300'
@@ -14,4 +15,5 @@ services:
       test: ["CMD", "curl", "-f", "http://localhost:9200"]
       interval: 3s
       timeout: 3s
-      retries: 5
+      retries: 10
+      start_period: 30s

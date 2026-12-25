@@ -126,7 +126,7 @@ It's interesting because the `reference` property has some special characters. A
 
 So, the script `./reindex.sh` aims to fix it, setting the type `keyword` to the `reference` property. The `DDR4` search issue won't happen again because, from now on, `Elasticsearch` won't tokenize the content present in the `reference` property.
 
-## Running applications using Maven
+## Running product-api and product-ui using Maven
 
 Below are the steps to start and run the applications using `Maven`. We will need to open a terminal for each one. Make sure you are in the `springboot-elasticsearch-thymeleaf` root folder while running the commands.
 
